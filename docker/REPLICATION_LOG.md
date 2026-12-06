@@ -7,20 +7,20 @@ commit: 82cd6e4
 paper: Tightly-Coupled Factor Graph Formulation For Radar-Inertial Odometry
 languages: C++
 ros: ROS 1 Noetic
-upstream_docker: Dockerfile works (docker/Dockerfile: Noetic + Eigen 3.4 + GTSAM 4.3.0 from source; build-only image, no demo)
+upstream_docker: "Dockerfile works (docker/Dockerfile: Noetic + Eigen 3.4 + GTSAM 4.3.0 from source; build-only image, no demo)"
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.bash, docker/demo/eval_traj.py
 base_image: osrr/aau-cns__aaucns_rio:upstream (built from upstream docker/Dockerfile, FROM ros:noetic-perception)
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' example bags awr_6.bag + awr_7.bag (~92 MB each, baked into the image)
 demo: deterministic bag replay of awr_6/awr_7 through the EKF and the paper's factor-graph RIO, scored by SE(3)-aligned ATE against the Vicon GT in the bags
 run_command: docker build --progress=plain -f docker/Dockerfile -t osrr/aau-cns__aaucns_rio:upstream . && docker build --progress=plain -f docker/Dockerfile.demo -t osrr/aau-cns__aaucns_rio:demo docker && docker run --rm --name osrr_aaucns_rio osrr/aau-cns__aaucns_rio:demo
 result: success
-result_detail: awr_6/awr_7 (~145 m, 430 s each): FG ATE RMSE 0.369/0.594 m, EKF 0.441/0.613 m, identical over 2 runs; Jacobian test PASSED
+result_detail: "awr_6/awr_7 (~145 m, 430 s each): FG ATE RMSE 0.369/0.594 m, EKF 0.441/0.613 m, identical over 2 runs; Jacobian test PASSED"
 fixes: none needed in upstream Dockerfile; demo layer built with docker/ as context because upstream .dockerignore excludes docker/; awr_7 initial quaternion switched in the copied config (given commented out in config.yaml); private roscore on port 11383 for the replay nodes
 image_size: 4.4 GB (upstream image 4.2 GB)
 build_minutes: 11
 work_minutes: 40
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
