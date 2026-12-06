@@ -72,3 +72,10 @@ CMake also copies `config/config.yaml` into `~/.ros`. Compile-time options are i
   docker run --rm --name osrr_aaucns_rio osrr/aau-cns__aaucns_rio:demo
   ```
   CPU only; options `-e DEMO_BAGS`, `-e DEMO_BACKENDS`, `-e DEMO_ATE_MAX`, `-v $PWD/out:/data/out`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/aau-cns__aaucns_rio:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/aau-cns__aaucns_rio:demo osrr/aau-cns__aaucns_rio:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
