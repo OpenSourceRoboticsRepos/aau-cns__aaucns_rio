@@ -96,7 +96,8 @@ Jacobian test: `RadialVelocityExtrinsicFactor: 200 cases, max error difference t
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2024/repos/aau-cns__aaucns_rio
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/aau-cns__aaucns_rio.git
+cd aau-cns__aaucns_rio
 docker build --progress=plain -f docker/Dockerfile -t osrr/aau-cns__aaucns_rio:upstream .
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/aau-cns__aaucns_rio:demo docker
 docker run --rm --name osrr_aaucns_rio osrr/aau-cns__aaucns_rio:demo          # ~5.5 min, CPU
